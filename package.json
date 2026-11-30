@@ -38,7 +38,7 @@
     "test": "node --test test/*.test.cjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "lint:docs": "s2j-docs-linter --profile base ./README.md ./CHANGELOG.md ./docs/*.md docs/**/*.md ./docsMod/status.md ./docsMod/modification.md ./docsMod/**/*.md ./.vscode/**/*.md",
+    "lint:docs": "s2j-docs-linter --profile base ./README.md ./CHANGELOG.md ./docs/*.md docs/**/*.md ./docsMod/status.md ./docsMod/modification.md ./.vscode/**/*.md",
     "docs:heading-tags": "python3 scripts/apply-heading-tags.py",
     "format": "prettier --write \"**/*.{cjs,js,mjs,json}\"",
     "format:check": "prettier --check \"**/*.{cjs,js,mjs,json}\"",

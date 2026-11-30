@@ -11,7 +11,7 @@
 | ✖ FAIL | 0 |
 | 合計 | 63 |
 
-自動テスト合格率（PASS / 合計）: **100%**
+自動テスト合格率 (PASS / 合計): **100%**
 
 実行: `npm test`
 
@@ -19,7 +19,7 @@
 
 - ✔ PASS — 条件を満たす
 - ⚠ WARN — 条件未達だが、延期・手動確認待ちなど意図的に許容
-- ✖ FAIL — 条件未達（要修正）
+- ✖ FAIL — 条件未達 (要修正)
 
 ## mod-os-agnostic-naming
 
@@ -59,7 +59,7 @@
 | ID | 条件 | 結果 | 備考 |
 |----|------|------|------|
 | INS-01 | install が `npm install -g` に `name@version` 形式 (range 解決済み) で渡すこと。 | ✔ PASS |  |
-| INS-02 | install が引数なし `npm install -g`（B 型）を実行しないこと。 | ✔ PASS |  |
+| INS-02 | install が引数なし `npm install -g` (B 型) を実行しないこと。 | ✔ PASS |  |
 | INS-03 | install が `dependencies` の name / range を `Object.entries` で列挙すること。 | ✔ PASS |  |
 | INS-04 | dependencies が空のとき `No dependencies to install.` で exit 1 すること。 | ✔ PASS |  |
 | INS-05 | install サブコマンド単体で ncu を呼ばないこと。 | ✔ PASS |  |
@@ -79,8 +79,8 @@
 | LAY-07 | package.json に `dependencies` が定義されていること。 | ✔ PASS |  |
 | LAY-08 | install が `devDependencies` を参照しないこと。 | ✔ PASS |  |
 | LAY-09 | dependencies に `@s2j/global-npm` 自己参照が含まれること。 | ✔ PASS |  |
-| LAY-10 | overlay manifest（`syncManifest` / `user-deps.json`）が実装されていること。 | ✔ PASS |  |
-| LAY-11 | デフォルト setupDir が `~/.config/global-npm`（Win: AppData）であること。 | ✔ PASS |  |
+| LAY-10 | overlay manifest (`syncManifest` / `user-deps.json`) が実装されていること。 | ✔ PASS |  |
+| LAY-11 | デフォルト setupDir が `~/.config/global-npm` (Win: AppData) であること。 | ✔ PASS |  |
 | LAY-12 | `lib/` ディレクトリが存在し publish files に含まれること。 | ✔ PASS |  |
 
 ## mod-os-agnostic-legacy-scripts
