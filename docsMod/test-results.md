@@ -27,8 +27,8 @@
 |----|------|------|------|
 | NAM-01 | package.json の name が `@s2j/global-npm` であること。 | ✔ PASS | actual: @s2j/global-npm |
 | NAM-02 | package.json の bin に `global-npm` コマンドが定義されていること。 | ✔ PASS |  |
-| NAM-03 | repository.url に `global-npm-setup` が含まれること。 | ✔ PASS | git+https://github.com/stein2nd/global-npm-setup.git |
-| NAM-04 | package.json の name が v1 名 `global-npm-packages` ではないこと。 | ✔ PASS |  |
+| NAM-03 | repository.url に `global-npm-setup` が含まれること。 | ✔ PASS | https://github.com/stein2nd/global-npm-setup.git |
+| NAM-04 | package.json の name が v1名 `global-npm-packages` ではないこと。 | ✔ PASS |  |
 
 ## mod-os-agnostic-cli
 
@@ -44,11 +44,11 @@
 | CLI-08 | `GLOBAL_NPM_SETUP_DIR` で setup ディレクトリを上書きできること。 | ✔ PASS |  |
 | CLI-09 | check が bundled ncu 経由で `-g --format time --packageFile` を使うこと。 | ✔ PASS |  |
 | CLI-10 | update が bundled ncu 経由で `-g --format time -u --packageFile` を使うこと。 | ✔ PASS |  |
-| CLI-11 | サブコマンド未指定時に usage を表示して exit 1 すること。 | ✔ PASS |  |
-| CLI-12 | 未知サブコマンド時に usage を表示して exit 1 すること。 | ✔ PASS |  |
+| CLI-11 | サブコマンド未指定時に usage を表示し終了コード1で終了すること。 | ✔ PASS |  |
+| CLI-12 | 未知サブコマンド時に usage を表示し終了コード1で終了すること。 | ✔ PASS |  |
 | CLI-13 | 開発用 script `ncu:check` が存在すること。 | ✔ PASS |  |
 | CLI-14 | 開発用 script `ncu:update` が存在すること。 | ✔ PASS |  |
-| CLI-15 | v1 script `ncu:install` が存在しないこと。 | ✔ PASS |  |
+| CLI-15 | v1script `ncu:install` が存在しないこと。 | ✔ PASS |  |
 | CLI-16 | check 実行後もリポジトリ root の package.json が変わらないこと。 | ✔ PASS |  |
 | CLI-17 | `add` が `user-deps.json` の dependencies に追記すること。 | ✔ PASS |  |
 | CLI-18 | `add --dev` が `user-deps.json` の devDependencies に追記すること。 | ✔ PASS |  |
@@ -73,7 +73,7 @@
 | INS-01 | install が `npm install -g` に `name@version` 形式 (range 解決済み) で渡すこと。 | ✔ PASS |  |
 | INS-02 | install が引数なし `npm install -g` (B 型) を実行しないこと。 | ✔ PASS |  |
 | INS-03 | install が `dependencies` の name / range を `Object.entries` で列挙すること。 | ✔ PASS |  |
-| INS-04 | dependencies が空のとき `No dependencies to install.` で exit 1 すること。 | ✔ PASS |  |
+| INS-04 | dependencies が空のとき `No dependencies to install.` で終了コード1となること。 | ✔ PASS |  |
 | INS-05 | install サブコマンド単体で ncu を呼ばないこと。 | ✔ PASS |  |
 | INS-06 | spawn 時に Windows 向け `shell: process.platform === 'win32'` を使うこと。 | ✔ PASS |  |
 | INS-07 | 子プロセスの exit code をそのまま返すこと。 | ✔ PASS |  |
@@ -101,7 +101,7 @@
 |----|------|------|------|
 | LEG-01 | `install-global.zsh` がリポジトリに存在しないこと。 | ✔ PASS |  |
 | LEG-02 | package.json に `main: install-global.zsh` が存在しないこと。 | ✔ PASS |  |
-| LEG-03 | README が v1 Zsh ラッパー新規作成手順を主要セットアップとして案内しないこと。 | ✔ PASS |  |
+| LEG-03 | README が v1Zsh ラッパーを新規に追加する手順を主要セットアップとして案内しないこと。 | ✔ PASS |  |
 | LEG-04 | README が v1 `~/bin/global-npm` 廃止を記載していること。 | ✔ PASS |  |
 
 ## mod-gpl3-license
@@ -110,7 +110,7 @@
 |----|------|------|------|
 | LIC-01 | package.json の license が `GPL-3.0-or-later` であること。 | ✔ PASS |  |
 | LIC-02 | `LICENSE` ファイルが存在すること。 | ✔ PASS |  |
-| LIC-03 | LICENSE に GNU GENERAL PUBLIC LICENSE Version 3全文が含まれること。 | ✔ PASS |  |
+| LIC-03 | LICENSE に GNU GENERAL PUBLIC LICENSE Version3全文が含まれること。 | ✔ PASS |  |
 | LIC-04 | LICENSE に Copyright 表記が含まれること。 | ✔ PASS |  |
 | LIC-05 | README にライセンス節があること。 | ✔ PASS |  |
 | LIC-06 | CHANGELOG v2.0.0にライセンス変更が記載されていること。 | ✔ PASS |  |

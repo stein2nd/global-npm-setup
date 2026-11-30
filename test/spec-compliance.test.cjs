@@ -108,7 +108,9 @@ test('naming: repository URL', () => {
     'mod-os-agnostic-naming',
     'repository.url に `global-npm-setup` が含まれること。',
     typeof pkg.repository?.url === 'string' && pkg.repository.url.includes('global-npm-setup'),
-    pkg.repository?.url,
+    typeof pkg.repository?.url === 'string'
+      ? pkg.repository.url.replace(/^git\+/, '')
+      : pkg.repository?.url,
   );
 });
 
@@ -117,7 +119,7 @@ test('naming: not v1 package name', () => {
   mark(
     'NAM-04',
     'mod-os-agnostic-naming',
-    'package.json の name が v1 名 `global-npm-packages` ではないこと。',
+    'package.json の name が v1名 `global-npm-packages` ではないこと。',
     pkg.name !== 'global-npm-packages',
   );
 });
@@ -233,7 +235,7 @@ test('cli: usage on missing subcommand', () => {
   mark(
     'CLI-11',
     'mod-os-agnostic-cli',
-    'サブコマンド未指定時に usage を表示して exit 1 すること。',
+    'サブコマンド未指定時に usage を表示し終了コード1で終了すること。',
     result.status === 1 && (result.stderr + result.stdout).includes('Usage: global-npm'),
   );
 });
@@ -243,7 +245,7 @@ test('cli: usage on unknown subcommand', () => {
   mark(
     'CLI-12',
     'mod-os-agnostic-cli',
-    '未知サブコマンド時に usage を表示して exit 1 すること。',
+    '未知サブコマンド時に usage を表示し終了コード1で終了すること。',
     result.status === 1 && (result.stderr + result.stdout).includes('Usage: global-npm'),
   );
 });
@@ -269,7 +271,7 @@ test('cli: ncu install script removed', () => {
   mark(
     'CLI-15',
     'mod-os-agnostic-cli',
-    'v1 script `ncu:install` が存在しないこと。',
+    'v1script `ncu:install` が存在しないこと。',
     pkg.scripts?.['ncu:install'] === undefined,
   );
 });
@@ -426,7 +428,7 @@ test('install: not B-type bare npm install -g', () => {
   mark(
     'INS-02',
     'mod-os-agnostic-install',
-    'install が引数なし `npm install -g`（B 型）を実行しないこと。',
+    'install が引数なし `npm install -g` (B 型) を実行しないこと。',
     !/spawnSync\(\s*['"]npm['"]\s*,\s*\[\s*['"]install['"]\s*,\s*['"]-g['"]\s*\]/.test(source),
   );
 });
@@ -446,7 +448,7 @@ test('install: empty dependencies error', () => {
   mark(
     'INS-04',
     'mod-os-agnostic-install',
-    'dependencies が空のとき `No dependencies to install.` で exit 1 すること。',
+    'dependencies が空のとき `No dependencies to install.` で終了コード1となること。',
     source.includes('No dependencies to install.') && source.includes('specs.length === 0'),
   );
 });
@@ -549,7 +551,7 @@ test('layout: overlay manifest implemented', () => {
   mark(
     'LAY-10',
     'mod-os-agnostic-layout',
-    'overlay manifest（`syncManifest` / `user-deps.json`）が実装されていること。',
+    'overlay manifest (`syncManifest` / `user-deps.json`) が実装されていること。',
     source.includes('syncManifest') &&
       source.includes('user-deps.json') &&
       source.includes('GLOBAL_NPM_SETUP_DIR'),
@@ -561,7 +563,7 @@ test('layout: default setup dir', () => {
   mark(
     'LAY-11',
     'mod-os-agnostic-layout',
-    'デフォルト setupDir が `~/.config/global-npm`（Win: AppData）であること。',
+    'デフォルト setupDir が `~/.config/global-npm` (Win: AppData) であること。',
     source.includes("'.config', 'global-npm'") && source.includes("'global-npm'"),
   );
 });
@@ -601,7 +603,7 @@ test('legacy: README does not instruct zsh wrapper setup', () => {
   mark(
     'LEG-03',
     'mod-os-agnostic-legacy-scripts',
-    'README が v1 Zsh ラッパー新規作成手順を主要セットアップとして案内しないこと。',
+    'README が v1Zsh ラッパーを新規に追加する手順を主要セットアップとして案内しないこと。',
     !readme.includes('SETUP_DIR="${0:A:h}"') && !readme.includes('chmod +x ~/bin/global-npm'),
   );
 });
@@ -642,7 +644,7 @@ test('license: GPL v3 text', () => {
   mark(
     'LIC-03',
     'mod-gpl3-license',
-    'LICENSE に GNU GENERAL PUBLIC LICENSE Version 3 全文が含まれること。',
+    'LICENSE に GNU GENERAL PUBLIC LICENSE Version3全文が含まれること。',
     license.includes('GNU GENERAL PUBLIC LICENSE') && license.includes('Version 3, 29 June 2007'),
   );
 });
@@ -672,7 +674,7 @@ test('license: CHANGELOG mentions change', () => {
   mark(
     'LIC-06',
     'mod-gpl3-license',
-    'CHANGELOG v2.0.0 にライセンス変更が記載されていること。',
+    'CHANGELOG v2.0.0にライセンス変更が記載されていること。',
     changelog.includes('GPL-3.0-or-later'),
   );
 });
@@ -839,7 +841,7 @@ test('write markdown report', () => {
     `| ✖ FAIL | ${failCount} |`,
     `| 合計 | ${total} |`,
     '',
-    `自動テスト合格率（PASS / 合計）: **${automatedPassRate}%**`,
+    `自動テスト合格率 (PASS / 合計): **${automatedPassRate}%**`,
     '',
     '実行: `npm test`',
     '',
@@ -847,7 +849,7 @@ test('write markdown report', () => {
     '',
     '- ✔ PASS — 条件を満たす',
     '- ⚠ WARN — 条件未達だが、延期・手動確認待ちなど意図的に許容',
-    '- ✖ FAIL — 条件未達（要修正）',
+    '- ✖ FAIL — 条件未達 (要修正)',
     '',
   ];
 
