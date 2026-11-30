@@ -26,13 +26,17 @@ GitHub: [stein2nd/global-npm-setup](https://github.com/stein2nd/global-npm-setup
 
 ## コマンド
 
+v2.4時点で **8** サブコマンドです。契約の正本は [docs/cli.md](./docs/cli.md) です。
+
 ```
-global-npm check    # グローバルパッケージの更新確認 (ncu)
+global-npm check    # グローバルパッケージの更新確認 (ncu)。--format time|json
 global-npm update   # package.json のバージョン範囲を更新 (ncu -u)
 global-npm install  # dependencies を列挙して npm install -g を実行
 global-npm sync     # upstream + user-deps → 実効 package.json を再生成
 global-npm add      # user-deps.json にパッケージを追記
-global-npm list     # global にインストール済み pkg を一覧 (npm ls -g --depth=0)
+global-npm list     # global にインストール済み pkg を一覧 (--format tree|json)
+global-npm upgrade  # 1パッケージの manifest と global を更新 (--to / --dev)
+global-npm remove   # user-deps 削除 + sync + (通常) global アンインストール
 ```
 
 定番フローは、下記の順番になるかと思います。なお、`install` 単体では ncu は実行しません。
@@ -46,15 +50,41 @@ global-npm install
 ## global 環境の確認 (`list`)
 
 ```sh
-global-npm list
+global-npm list              # 人間向け (npm ls -g --depth=0 と同等)
+global-npm list --format json
 ```
 
-global にインストール済みのトップレベル pkg を一覧します (`npm ls -g --depth=0` と同等)。
+global にインストール済みのトップレベル pkg を一覧します。
+省略時は `npm ls -g --depth=0` のテキスト出力です。`--format json` は [cli-json.md](./docs/cli-json.md) の ABI に従います。
 実効 `package.json` ではなく、**現在の Node.js / npm が指す global prefix 配下** を読みます。
 事前 `sync` なしで、定番フローとは独立しています。
 
 `install` 直後の反映確認、Node.js 切り替え後の prefix 確認、`check` と実環境の食い違いの切り分けなどに使います。
 詳細は [使い方](./docs/usage.md#list-global-環境の確認) をご覧ください。
+
+## JSON 出力 (外部連携、`--format json`)
+
+[S2J CLI Manager](https://github.com/stein2nd/s2j-cli-manager) など外部ツール向けに、stdout に **JSON のみ** を出すモードがあります (`schemaVersion: 1`)。
+
+```sh
+global-npm check --format json
+global-npm list --format json
+```
+
+人間向けのデフォルト動作 (`check` は ncu time 形式、`list` は npm のツリー) は変わりません。フィールド定義と exit code は [docs/cli-json.md](./docs/cli-json.md) をご覧ください。
+
+## 単体の `upgrade` / `remove` (v2.4)
+
+`update` + `install` が **一括** の定番フローであるのに対し、`upgrade` / `remove` は **1パッケージ** 向けです。
+
+```sh
+global-npm upgrade typescript
+global-npm upgrade eslint --to 9.0.0
+global-npm remove typescript
+global-npm remove lodash --keep-global   # manifest のみ。global には残す
+```
+
+`remove` は `add` の逆操作です (upstream 正本のみの pkg や `@s2j/global-npm` 自身は拒否)。詳細は [使い方](./docs/usage.md) の `upgrade` / `remove` 節をご覧ください。
 
 ## しくみ (v2.1)
 
@@ -197,6 +227,13 @@ npm run typecheck:6  # tsc6 (TypeScript 6、API 互換)
 | setup = package root | setup = `~/.config/global-npm`。Windows は `%APPDATA%\global-npm` |
 | 同梱 `package.json` を直接 ncu | 実効 package.json を ncu |
 | 3サブコマンド | 5サブコマンド (`sync`、`add` 追加) |
+
+### v2.4での CLI 追加
+
+| v2.3まで | v2.4 |
+| --- | --- |
+| `check` / `list` はテキストのみ | `check --format json`、`list --format tree|json` |
+| 単体の manifest 整合付き更新なし | `upgrade` / `remove` を追加 |
 
 移行手順は、下記のとおりです。
 
