@@ -148,7 +148,7 @@ global-npm sync --dry-run
 
 下記については、[使い方](./docs/usage.md) をご覧ください。
 
-* 各コマンドの役割 (`check`、`update`、`install`、`add`、`sync`、`list`)
+* 各コマンドの役割 (`check`、`update`、`install`、`add`、`sync`、`list`、`upgrade`、`remove`)
 * 定番フロー (`check` → `update` → `install`)
 * 毎回 `sync` を実行する必要があるか
 * upstream 管理分と追加分の衝突が起こった場合 

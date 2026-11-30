@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "check",
+  "setupDir": "/tmp/example/global-npm",
+  "checkedAt": "2026-11-30T09:00:00.000Z",
+  "upToDate": true,
+  "packages": []
+}

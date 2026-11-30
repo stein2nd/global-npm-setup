@@ -6,7 +6,7 @@ v2.1 **方式 B (overlay manifest)** の詳細仕様です。要点は [layout.m
 
 マージ規則は **ドメインの純関数** として固定します。FOP / Vite 再構成でも入出力契約は変えません。
 
-## 背景
+## 背景 `{@overlay-manifest:s-h001}`
 
 v2.0.x は **方式 A (パッケージ同梱)** のみでした。
 `@s2j/global-npm` 同梱の `package.json` が setup ディレクトリ兼 upstream 正本でした。
@@ -20,7 +20,7 @@ v2.1では下記を同時に満たします。
 
 姉妹 `global-composer-setup` でも、公式一覧と利用側の追加分を分ける同型を採ります。
 
-## 決定事項サマリー
+## 決定事項サマリー `{@overlay-manifest:s-h002}`
 
 | 項目 | 決定 |
 | --- | --- |
@@ -31,11 +31,11 @@ v2.1では下記を同時に満たします。
 | upstream `devDependencies` | 実効 package.json に含めない (リポジトリ開発用ツールをユーザー環境に流さない)。 |
 | `user-deps` による range オーバーライト | 可能 (upstream 管理パッケージのピン留め可、最優先)。 |
 | upstream から削除 | ユーザー追加分は維持、upstream 管理分は実効 package.json から削除。 |
-| サブコマンド | `sync`、`add` は v2.1で追加。`list` は overlay を読まない (v2.2)。 |
+| サブコマンド | v2.1 `sync` / `add`、v2.2 `list` (overlay 非参照)、v2.4の JSON / `upgrade` / `remove` ([cli-json.md](./cli-json.md))。 |
 | `add` の range 省略 | オンライン: `npm view <pkg> version` → `^x.y.z`。オフライン: `*` にフォールバック。 |
 | 内部設計 | マージは domain 純関数。I/O は adapters。フルセット Clean Architecture は使わない。 |
 
-## アーキテクチャー全体像
+## アーキテクチャー全体像 `{@overlay-manifest:s-h003}`
 
 ```mermaid
 flowchart TB
@@ -68,7 +68,7 @@ flowchart TB
   MAT --> INSTALL["install (dependencies のみ)"]
 ```
 
-### マニフェストレイヤの役割
+### マニフェストレイヤの役割 `{@overlay-manifest:s-h004}`
 
 | レイヤ | パス | 更新者 | 用途 |
 | --- | --- | --- | --- |
@@ -79,16 +79,16 @@ flowchart TB
 
 `packageRoot` は CLUI が属する `@s2j/global-npm` のインストール先です。
 
-## パス解決
+## パス解決 `{@overlay-manifest:s-h005}`
 
-### デフォルト `SETUP_DIR`
+### デフォルト `SETUP_DIR` `{@overlay-manifest:s-setupdir}`
 
 | OS | デフォルト |
 | --- | --- |
 | macOS、Linux | `~/.config/global-npm` |
 | Windows 11 | `%APPDATA%\global-npm` (`process.env.APPDATA`、未設定時は `%USERPROFILE%\AppData\Roaming\global-npm`) |
 
-### 解決式
+### 解決式 `{@overlay-manifest:s-h007}`
 
 ```ts
 const setupDir = path.resolve(
@@ -101,9 +101,9 @@ const setupDir = path.resolve(
 `GLOBAL_NPM_SETUP_DIR` 未設定時も overlay が有効です。
 v2.0.x の「package root = setup」は廃止済みです。
 
-## ファイル構成
+## ファイル構成 `{@overlay-manifest:s-h008}`
 
-### `$SETUP_DIR` 一覧
+### `$SETUP_DIR` 一覧 `{@overlay-manifest:s-setupdir-2}`
 
 ```
 ~/.config/global-npm/          # または GLOBAL_NPM_SETUP_DIR
@@ -112,7 +112,7 @@ v2.0.x の「package root = setup」は廃止済みです。
 └── .upstream-meta.json        # 同期メタ (Git 管理外、ユーザー環境のみ)
 ```
 
-### `user-deps.json`
+### `user-deps.json` `{@overlay-manifest:s-user-deps-json}`
 
 ```json
 {
@@ -129,7 +129,7 @@ v2.0.x の「package root = setup」は廃止済みです。
 * 存在しないキーは `{}` として扱う。
 * upstream に存在するパッケージ名でも `dependencies` に書けば、**ピン留め** (最優先)。
 
-### `.upstream-meta.json`
+### `.upstream-meta.json` `{@overlay-manifest:s-upstream-meta-json}`
 
 ```json
 {
@@ -153,7 +153,7 @@ v2.0.x の「package root = setup」は廃止済みです。
 * `userDeps`: 前回同期時の `user-deps.json` のコピー (`devDependencies` の ncu 済み判定に使用)。
 * upstream の `devDependencies` は記録しない。
 
-### 実効 `package.json`
+### 実効 `package.json` `{@overlay-manifest:s-package-json}`
 
 ```json
 {
@@ -166,20 +166,20 @@ v2.0.x の「package root = setup」は廃止済みです。
 
 `name`、`private` は固定値です。ncu が読める最小構成とします。
 
-## `syncManifest()`: マージ仕様
+## `syncManifest()`: マージ仕様 `{@overlay-manifest:s-syncmanifest}`
 
 `check`、`update`、`install`、`sync`、`add` (sync 実行時) の前に呼びます。
 初回は `SETUP_DIR` を作成し、空の `user-deps.json` を bootstrap します。
 
 `mergeDependencies` / `mergeDevDependencies` は引数のオブジェクトだけを見て、新しいオブジェクトを返します (I/O なし)。
 
-### `dependencies` の優先順位 (高い順)
+### `dependencies` の優先順位 (高い順) `{@overlay-manifest:s-dependencies}`
 
 1. `user-deps.json` の `dependencies` にキーがある → その range (ピン留め)
 2. 実効 package.json の値が前回 upstream と異なる → `global-npm update` 済みとみなし維持
 3. それ以外 → 新 upstream の range でオーバーライト (未 update 追従)
 
-### `dependencies` マージ手順
+### `dependencies` マージ手順 `{@overlay-manifest:s-dependencies-2}`
 
 **フェーズ1: upstream 管理パッケージ**
 
@@ -217,7 +217,7 @@ for (name, range) in current.dependencies:
   merged[name] = range   // ユーザー追加分のみ → 維持
 ```
 
-### `devDependencies` マージ (B 案)
+### `devDependencies` マージ (B 案) `{@overlay-manifest:s-devdependencies-b}`
 
 upstream `devDependencies` は参照しません。`user-deps.json` の `devDependencies` のみが入力源です。
 
@@ -232,7 +232,7 @@ upstream `devDependencies` は参照しません。`user-deps.json` の `devDepe
 * `current.devDependencies` にのみ存在し `user-deps` にないキー → 維持 (移行期間の救済)。
 * `user-deps` から削除されたキー → 実効 package.json からも削除。
 
-### sync 後の meta 更新
+### sync 後の meta 更新 `{@overlay-manifest:s-sync-meta}`
 
 ```
 meta = {
@@ -245,32 +245,35 @@ meta = {
 }
 ```
 
-### `--dry-run`
+### `--dry-run` `{@overlay-manifest:s-dry-run}`
 
 `global-npm sync --dry-run` はファイルを書き込まず、追加、更新、削除の差分を stderr に表示します。
 dry-run でもマージ純関数は同じ入力で走らせ、ファイルへの書き込みだけ行いません。
 
-## CLUI サブコマンド
+## CLUI サブコマンド `{@overlay-manifest:s-clui}`
 
-### 一覧
+### 一覧 `{@overlay-manifest:s-h020}`
 
 ```
-global-npm <check|update|install|sync|add|list>
+global-npm <check|update|install|sync|add|list|upgrade|remove>
 ```
 
 | サブコマンド | 事前 sync | 操作対象 |
 | --- | --- | --- |
-| `check` | あり | 実効 package.json → `ncu -g --format time --packageFile` |
+| `check` | あり | 実効 package.json → ncu、または `--format json` ([cli-json.md](./cli-json.md)) |
 | `update` | あり | 実効 package.json → `ncu -g --format time -u --packageFile` |
 | `install` | あり | 実効 package.json の **dependencies のみ** → `npm install -g` |
 | `sync` | — | upstream + user-deps → 実効 package.json |
 | `add` | 後続 sync | `user-deps.json` に追記 → sync |
-| `list` | **なし** | global prefix の実体 (`npm ls -g --depth=0`)。manifest は読まない |
+| `list` | **なし** | global 実体。`tree` は `npm ls -g --depth=0`、`json` は [cli-json.md](./cli-json.md) |
+| `upgrade` | あり | 実効 manifest (と user-deps の同名) の1エントリ → `npm install -g <name>@<concrete>` |
+| `remove` | **なし** (編集後 sync) | `user-deps` 削除 → `syncManifest` → (通常) `npm uninstall -g` |
 
 `check`、`update` は実効 package.json の `dependencies` と `devDependencies` の両方を ncu が読みます。
 `install` は `dependencies` のみとします (`devDependencies` は global install しない)。
+`check --format json` と `list --format json` は stdout に **単一の JSON オブジェクトのみ** を出し、ncu / npm の生テキストを混ぜません。
 
-### `global-npm add <pkg>[@range] [--dev]`
+### `global-npm add <pkg>[@range] [--dev]` `{@overlay-manifest:s-h021}`
 
 | 引数 | 内容 |
 | --- | --- |
@@ -307,10 +310,19 @@ function resolveDefaultRange(pkgName: string): string {
 * 既存キーがある場合はオーバーライト (ピン変更) とする。
 * `add` 完了後に `syncManifest()` を実行する。自動 `install` はしない。
 
-### usage
+### `global-npm upgrade` / `global-npm remove` (v2.4) `{@overlay-manifest:s-upgrade-remove}`
+
+| サブコマンド | domain / application の要点 |
+| --- | --- |
+| `upgrade` | `parseUpgradeArgs` → 実効 manifest 上の存在確認 → `resolveUpgradeTarget` (ncu または `--to`) → range 更新 → 同名が user-deps にあれば同期 → `npmInstallGlobal` |
+| `remove` | `evaluateRemovePolicy` (upstream 正本のみは拒否、`@s2j/global-npm` 拒否) → `removeFromUserDeps` → `syncManifest` → 除非 `--keep-global` で `npmUninstallGlobal` |
+
+`update`+`install` の代替ではなく、**1パッケージ** と **宣言削除** 用です。詳細は [cli.md](./cli.md) をご覧ください。
+
+### usage `{@overlay-manifest:s-usage}`
 
 ```
-Usage: global-npm <check|update|install|sync|add|list>
+Usage: global-npm <check|update|install|sync|add|list|upgrade|remove>
 
   check    Check for available updates (ncu -g)
   update   Update version ranges in package.json (ncu -g -u)
@@ -318,14 +330,16 @@ Usage: global-npm <check|update|install|sync|add|list>
   sync     Merge upstream + user-deps into materialized package.json
   add      Add a package to user-deps.json (optional: --dev)
   list     List top-level globally installed packages (npm ls -g --depth=0)
+  upgrade  Upgrade one package (manifest + global)
+  remove   Remove one package from user-deps/manifest and global
 ```
 
-## サブコマンド実行フロー
+## サブコマンド実行フロー `{@overlay-manifest:s-h023}`
 
 CLUI エントリは `resolveSetupContext()` でパスを解決し、サブコマンドごとに下記フローに分岐します。
 Vite 再構成後も、この流れは application 関数の呼び出し順として維持します。
 
-### 全体分岐
+### 全体分岐 `{@overlay-manifest:s-h024}`
 
 ```mermaid
 flowchart TD
@@ -339,17 +353,21 @@ flowchart TD
   SW -->|sync| FLOW_SYNC
   SW -->|add| FLOW_ADD
   SW -->|list| FLOW_LIST
+  SW -->|upgrade| FLOW_UPG
+  SW -->|remove| FLOW_RM
   SW -->|未知、未指定| USAGE[usage 表示 `exit code: 1`]
 
-  FLOW_CHECK[prepare → ncu check]
+  FLOW_CHECK[prepare → ncu または check json]
   FLOW_UPDATE[prepare → ncu update]
   FLOW_INSTALL[prepare → npm install -g]
   FLOW_SYNC[syncManifest]
   FLOW_ADD[resolveRange → user-deps 更新 → syncManifest]
-  FLOW_LIST[npm ls -g --depth=0]
+  FLOW_LIST[tree: npm ls -g / json: buildListJsonPayload]
+  FLOW_UPG[prepare → resolveUpgradeTarget → manifest → npm install -g 1件]
+  FLOW_RM[policy → user-deps → syncManifest → npm uninstall -g?]
 ```
 
-### 共通: `prepare()`
+### 共通: `prepare()` `{@overlay-manifest:s-prepare}`
 
 `check`、`update`、`install` が呼ぶ共通前処理です。
 
@@ -376,7 +394,7 @@ sequenceDiagram
   S-->>CLI: { changed, report }
 ```
 
-### `check`、`update`
+### `check`、`update` `{@overlay-manifest:s-check-update}`
 
 ```mermaid
 sequenceDiagram
@@ -403,7 +421,7 @@ sequenceDiagram
 * `check`、`update` は実効 package.json の `dependencies` と `devDependencies` の両方を ncu が読む。
 * `update` は実効 package.json のみ変更する。`user-deps.json` と upstream 正本は変更しない。
 
-### `install`
+### `install` `{@overlay-manifest:s-install}`
 
 ```mermaid
 sequenceDiagram
@@ -424,7 +442,7 @@ sequenceDiagram
 
 * `dependencies` が空のときは `No dependencies to install.` で `exit code: 1`。
 
-### `sync`、`sync --dry-run`
+### `sync`、`sync --dry-run` `{@overlay-manifest:s-sync-sync-dry-run}`
 
 ```mermaid
 sequenceDiagram
@@ -448,7 +466,7 @@ sequenceDiagram
 
 * `sync` 単体では ncu、npm は呼ばない。
 
-### `add`
+### `add` `{@overlay-manifest:s-add}`
 
 ```mermaid
 sequenceDiagram
@@ -481,7 +499,7 @@ sequenceDiagram
 * 既存キーがある場合はオーバーライト (ピン変更)。
 * `add` 後の自動 `install` は行わない。ユーザーが `global-npm install` を実行する。
 
-### 定番フロー (ユーザー操作)
+### 定番フロー (ユーザー操作) `{@overlay-manifest:s-h030}`
 
 ```mermaid
 sequenceDiagram
@@ -502,9 +520,9 @@ sequenceDiagram
   Note over CLI: prepare 内 sync で<br/>未 update 分が新 range に追従
 ```
 
-## モジュール分割
+## モジュール分割 `{@overlay-manifest:s-h031}`
 
-### 現行 (v2.2)
+### 現行 (v2.4) `{@overlay-manifest:s-v2}`
 
 ```
 bin/global-npm.cjs          # エントリ (サブコマンド振り分け)
@@ -513,10 +531,20 @@ lib/
   pkg-io.cjs                # readJson, writeJson, ensureSetupDir
   sync-manifest.cjs         # mergeDependencies, mergeDevDependencies, syncManifest
   resolve-range.cjs         # resolveDefaultRange (npm view、* フォールバック)
-  install-spec.cjs          # toGlobalInstallSpec
+  install-spec.cjs          # toGlobalInstallSpec, resolvePinnedVersion
+  resolve-ncu.cjs           # 同梱 ncu パス解決
+  parse-format-args.cjs     # check / list の --format
+  check-json.cjs            # buildCheckJsonPayload, loadNcuUpgrades
+  list-json.cjs             # buildListJsonPayload
+  global-ls.cjs             # npm ls -g --json (list json 用)
+  spawn-capture.cjs         # spawn ラッパ
+  parse-subcommand-args.cjs # upgrade / remove 引数
+  upgrade-target.cjs        # resolveUpgradeTarget
+  remove-policy.cjs         # evaluateRemovePolicy, removeFromUserDeps
+  npm-global.cjs            # npm install -g / uninstall -g (1件)
 ```
 
-### 今後 (FOP + Vite 草案)
+### 今後 (FOP + Vite 草案) `{@overlay-manifest:s-fop-vite}`
 
 | 現行 | 今後の置き場 | レイヤ |
 | --- | --- | --- |
@@ -534,13 +562,13 @@ lib/
 Entity / Repository / Presenter クラスは置きません。
 テストは domain 純関数を優先してユニット化し、adapters は必要なら差し替えます。
 
-### `package.json` (publish)
+### `package.json` (publish) `{@overlay-manifest:s-package-json-publish}`
 
 現行は `bin/`、`lib/` を同梱します。Vite 再構成後は `dist/` を同梱します ([npm-publish.md](./npm-publish.md))。
 
-## 利用フロー
+## 利用フロー `{@overlay-manifest:s-h035}`
 
-### 初回セットアップ
+### 初回セットアップ `{@overlay-manifest:s-h036}`
 
 ```sh
 npm install -g @s2j/global-npm
@@ -548,7 +576,7 @@ global-npm add @s2j/docs-linter@^1.0.16
 global-npm install
 ```
 
-### upstream 更新後
+### upstream 更新後 `{@overlay-manifest:s-upstream}`
 
 ```sh
 npm update -g @s2j/global-npm
@@ -557,17 +585,17 @@ global-npm update
 global-npm install
 ```
 
-### ピン留め
+### ピン留め `{@overlay-manifest:s-h038}`
 
 `user-deps.json` の `dependencies` に upstream パッケージ名を書くと、upstream 更新後もその range を維持します。
 
-## v2.0.x からの移行 (破壊的変更、実施済み)
+## v2.0.x からの移行 (破壊的変更、実施済み) `{@overlay-manifest:s-v2-x}`
 
 | v2.0.x | v2.1以降 |
 | --- | --- |
 | setup = package root | setup = `~/.config/global-npm` (Windows: `%APPDATA%\global-npm`) |
 | 同梱 `package.json` を直接 ncu | 実効 package.json を ncu |
-| 3サブコマンド | 6サブコマンド (`sync`、`add`、`list`) |
+| 3サブコマンド | 8サブコマンド (`sync`、`add`、`list`、`upgrade`、`remove`、JSON `--format`) |
 
 移行手順は、下記になります。
 
@@ -579,11 +607,11 @@ global-npm install
 既存のグローバルパッケージは自動ではアンインストールされません。
 管理定義の置き場所が `$SETUP_DIR` に移るだけです。
 
-## テスト計画
+## テスト計画 `{@overlay-manifest:s-h040}`
 
 domain 純関数は I/O なしで検証します。FOP 再構成後も ID と期待は維持します。
 
-### マージ (純関数ユニット)
+### マージ (純関数ユニット) `{@overlay-manifest:s-h041}`
 
 | ID | 観点 | 期待 |
 | --- | --- | --- |
@@ -598,28 +626,28 @@ domain 純関数は I/O なしで検証します。FOP 再構成後も ID と期
 | SYNC-09 | `user-deps` から devDep 削除 | 実効 package.json からも削除 |
 | SYNC-10 | devDep の ncu update 済み | 実効 package.json 維持 |
 
-### range 解決
+### range 解決 `{@overlay-manifest:s-range}`
 
 | ID | 観点 | 期待 |
 | --- | --- | --- |
 | RANGE-01 | `npm view` 成功 | `^x.y.z` を返す |
 | RANGE-02 | `npm view` 失敗 (オフライン等) | `*` を返し warning を stderr |
 
-### 仕様準拠
+### 仕様準拠 `{@overlay-manifest:s-h043}`
 
 CLI-08、LAY-10、CLI-07、CLI-13〜15、LAY-11〜12、CLI-20〜22を維持します。
 ソースパスが `src/` に移ったら、静的確認の対象ファイルを追従します。
 
-### E2E (`.sandbox/`)
+### E2E (`.sandbox/`) `{@overlay-manifest:s-e2e-sandbox}`
 
 `GLOBAL_NPM_SETUP_DIR=.sandbox/setup` で `sync` → `install` の一連動作を検証します。
 
-## 関連ドキュメント
+## 関連ドキュメント `{@overlay-manifest:s-h045}`
 
 * [layout.md](./layout.md): `$SETUP_DIR` とソース配置
 * [cli.md](./cli.md): サブコマンド契約
 * [specs.md](./specs.md): FOP と部分的 Clean Architecture
 
-## ステータス
+## ステータス `{@overlay-manifest:s-h046}`
 
 **確定:** 2026-08-15。以前の版は [archive/v2-specs/overlay-manifest.md](./archive/v2-specs/overlay-manifest.md)。

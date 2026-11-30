@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+## v2.4.0: 2026-11-30
+
+### パッケージ本体
+
+* `global-npm check --format json` / `list --format tree|json` (S2J CLI Manager 連携、Issue `#9` / `#10`)
+* JSON ABI **`schemaVersion: 1`** を導入 ([cli-json.md](./docs/cli-json.md))。`schemaVersion` を上げるときは CHANGELOG に破壊的変更を明記する
+* `global-npm upgrade <name> [--to <semver>] [--dev]` — 単体パッケージの manifest + global 更新 (Issue `#11`)
+* `global-npm remove <name> [--dev] [--keep-global]` — user-deps 削除と (通常) global アンインストール (Issue `#12`)
+* 新規 lib: JSON 出力、`upgrade` / `remove` 用ポリシー、引数解析、npm spawn adapters
+
+### リポジトリ整備 (tarball 非同梱)
+
+* PUB-02を `2.4.0` に追従
+* `docs/cli-json.md`、`docs/cli.md` / `usage` の拡張、`docsMod/mod-s-clui/` 進捗更新
+
 ## v2.3.0: 2026-11-26
 
 ### パッケージ本体

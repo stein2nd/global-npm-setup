@@ -1,17 +1,17 @@
 # Global npm Package Setup - 仕様準拠テスト結果
 
-最終実行: **2026-11-26**
+最終実行: **2026-11-30**
 
 ## サマリー
 
 | 区分 | 件数 |
 |------|------|
-| ✔ PASS | 66 |
-| ⚠ WARN | 0 |
+| ✔ PASS | 69 |
+| ⚠ WARN | 1 |
 | ✖ FAIL | 0 |
-| 合計 | 66 |
+| 合計 | 70 |
 
-自動テスト合格率（PASS / 合計）: **100%**
+自動テスト合格率（PASS / 合計）: **99%**
 
 実行: `npm test`
 
@@ -56,6 +56,15 @@
 | CLI-20 | `list` サブコマンドが `npm ls -g --depth=0` を spawn すること。 | ✔ PASS |  |
 | CLI-21 | `list` の実装が `syncManifest` / `prepare` を呼ばないこと (ソース静的確認)。 | ✔ PASS |  |
 | CLI-22 | `usage` 文字列に `list` が含まれること。 | ✔ PASS |  |
+
+## mod-s-clui
+
+| ID | 条件 | 結果 | 備考 |
+|----|------|------|------|
+| CLI-23 | `check` が `--format time|json` を解釈すること (parseFormatArg)。 | ✔ PASS |  |
+| CLI-24 | `list` が `--format tree|json` を解釈し、json 時に buildListJsonPayload を使うこと。 | ✔ PASS |  |
+| CLI-25 | `upgrade` サブコマンドが manifest 更新と `npm install -g` を呼ぶこと。 | ✔ PASS |  |
+| CLI-26 | `remove` サブコマンドが user-deps / sync / uninstall を呼ぶこと。 | ✔ PASS |  |
 
 ## mod-os-agnostic-install
 
@@ -111,10 +120,18 @@
 | ID | 条件 | 結果 | 備考 |
 |----|------|------|------|
 | PUB-01 | package.json に `private: true` が設定されていないこと。 | ✔ PASS |  |
-| PUB-02 | package.json の version が `2.3.0` であること。 | ✔ PASS |  |
+| PUB-02 | package.json の version が `2.4.0` であること。 | ✔ PASS |  |
 | PUB-03 | package.json の engines.node が `>=22.22.2` であること。 | ✔ PASS |  |
 | PUB-04 | `npm pack --dry-run` の tarball に必須ファイルが含まれること。 | ✔ PASS |  |
-| PUB-05 | npm registry に `@s2j/global-npm@2.3.0` が公開済みであること。 | ✔ PASS |  |
+| PUB-05 | npm registry に `@s2j/global-npm@2.4.0` が公開済みであること。 | ⚠ WARN | npm warn Unknown env config "devdir". This will error in a future major version of npm. See `npm help npmrc` for supported config options.
+npm error code E404
+npm error 404 No match found for version 2.4.0
+npm error 404
+npm error 404  The requested resource '@s2j/global-npm@2.4.0' could not be found or you do not have permission to access it.
+npm error 404
+npm error 404 Note that you can also install from a
+npm error 404 tarball, folder, http url, or git url.
+npm error A complete log of this run can be found in: /var/folders/qv/2_s65_ks5qg160slfww9n1gw0000gn/T/cursor-sandbox-cache/80ce5c70bcdf4b68a2c291dce3f047b7/npm/_logs/2026-11-30T13_09_53_149Z-debug-0.log |
 
 ## mod-os-agnostic-windows
 

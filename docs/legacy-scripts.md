@@ -4,7 +4,7 @@ v1のシェル入口を廃止し、CLUI に一本化した理由です。
 
 今後の FOP / Vite 再構成は、この一本化を前提に **中身の設計** を整えるものであり、シェルラッパーを復活させません。
 
-## 背景
+## 背景 `{@legacy-scripts:s-h001}`
 
 v1では `./install-global.zsh` と `~/bin/global-npm` (Zsh ラッパー) が install、更新フローの入口でした。
 v2では `@s2j/global-npm` CLUI に統一し、両者を **廃止** しました。
@@ -12,7 +12,7 @@ v2では `@s2j/global-npm` CLUI に統一し、両者を **廃止** しました
 Global Package Setup シリーズでは、パッケージマネージャーごとの入口を **そのエコシステムの標準配布** に載せます。
 npm 実装では `npm install -g` が `{prefix}/bin` に `global-npm` を置く経路です。
 
-## v1の構成 (2層)
+## v1の構成 (2層) `{@legacy-scripts:s-v1}`
 
 | 層 | ファイル | 役割 |
 | --- | --- | --- |
@@ -26,9 +26,9 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 ./install-global.zsh  →  npm install -g (引数なし、B 型)
 ```
 
-## `./install-global.zsh` について
+## `./install-global.zsh` について `{@legacy-scripts:s-install-global-zsh}`
 
-### 利点
+### 利点 `{@legacy-scripts:s-h004}`
 
 | 利点 | 説明 |
 | --- | --- |
@@ -39,7 +39,7 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 | install 専用 | 更新確認・書き換えと責務が分離。 |
 | オフライン寄り | すでに clone 済みならネットワーク最小限。 |
 
-### 欠点
+### 欠点 `{@legacy-scripts:s-h005}`
 
 | 欠点 | 説明 |
 | --- | --- |
@@ -48,9 +48,9 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 | 二重入口 | 本番は `ncu:install` 経由のことが多く、役割があいまい。 |
 | ncu 非連携 | 単体では check、update フローに組み込めない。 |
 
-## `~/bin/global-npm` ラッパーについて
+## `~/bin/global-npm` ラッパーについて `{@legacy-scripts:s-bin-global-npm}`
 
-### 利点
+### 利点 `{@legacy-scripts:s-h007}`
 
 | 利点 | 説明 |
 | --- | --- |
@@ -60,7 +60,7 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 | npm scripts への薄い委譲 | ロジックは `package.json` の `scripts` に置ける。 |
 | カスタム容易 | シェルスクリプト1ファイルを編集するだけ。 |
 
-### 欠点・脆弱性
+### 欠点・脆弱性 `{@legacy-scripts:s-h008}`
 
 | 欠点 | 説明 |
 | --- | --- |
@@ -71,9 +71,9 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 | install 経路の不一致 | ラッパー `install` → A 型、`install-global.zsh` → B 型。 |
 | Mac 限定の再現 | 勤務先 Windows 11にはそのまま持ち込めない。 |
 
-## 廃止し `@s2j/global-npm` CLUI に統一する
+## 廃止し `@s2j/global-npm` CLUI に統一する `{@legacy-scripts:s-s2j-global-npm-clui}`
 
-### 廃止の利点
+### 廃止の利点 `{@legacy-scripts:s-h010}`
 
 | 利点 | 説明 |
 | --- | --- |
@@ -92,7 +92,7 @@ global-npm install  →  npm run ncu:install  →  jq 列挙 + npm install -g �
 FOP + Vite は、この CLUI を **保守しやすい内部構造** にするための方針です。
 配布形態 (npm の `bin`) とユーザーから見たコマンドは維持します。
 
-### 廃止のトレードオフ
+### 廃止のトレードオフ `{@legacy-scripts:s-h011}`
 
 | トレードオフ | 説明 | 受け入れ |
 | --- | --- | --- |
@@ -102,7 +102,7 @@ FOP + Vite は、この CLUI を **保守しやすい内部構造** にするた
 | 純 dotfiles からの距離 | 「clone するだけ」より npm パッケージとしての運用に寄る | ◎ |
 | カスタム一覧 | 勤務先だけ別 pkg 集合にするには fork か overlay が必要 | ◎: overlay manifest (`user-deps.json`) で対応済み |
 
-## 横断比較
+## 横断比較 `{@legacy-scripts:s-h012}`
 
 | 観点 | `install-global.zsh` | `~/bin/global-npm` | 廃止 → `@s2j/global-npm` |
 | --- | --- | --- | --- |
@@ -115,7 +115,7 @@ FOP + Vite は、この CLUI を **保守しやすい内部構造** にするた
 | 保守箇所 | zsh (1) | zsh + scripts + jq | CLUI (1)。内部は FOP で分割 |
 | npm 公開 | 不要 | 不要 | 必要 |
 
-## 決定事項
+## 決定事項 `{@legacy-scripts:s-h013}`
 
 | 項目 | 判断 |
 | --- | --- |
@@ -124,18 +124,18 @@ FOP + Vite は、この CLUI を **保守しやすい内部構造** にするた
 | コマンド名 `global-npm` | **維持** (`@s2j/global-npm` の `bin` フィールド) |
 | 今後の内部実装 | FOP + Vite。シェル入口は復活させない |
 
-### 移行時の注意
+### 移行時の注意 `{@legacy-scripts:s-h014}`
 
 * Mac 既存環境では `~/bin/global-npm` を削除する (他ツール用に `~/bin` 自体は残してよい)。
 * 同名ファイルが PATH 上で `@s2j/global-npm` の `global-npm` より優先されないよう確認する。
 
-## 関連ドキュメント
+## 関連ドキュメント `{@legacy-scripts:s-h015}`
 
 * [cli.md](./cli.md): CLUI 仕様
 * [install.md](./install.md): C 型 install
 * [npm-publish.md](./npm-publish.md): publish 依存の受け入れ理由
 * [specs.md](./specs.md): シリーズと設計方針
 
-## ステータス
+## ステータス `{@legacy-scripts:s-h016}`
 
 **確定:** 2026-08-15。以前の版は [archive/v2-specs/legacy-scripts.md](./archive/v2-specs/legacy-scripts.md)。

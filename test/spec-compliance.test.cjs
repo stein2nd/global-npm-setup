@@ -367,8 +367,42 @@ test('cli: list subcommand', () => {
     'CLI-22',
     'mod-os-agnostic-cli',
     '`usage` 文字列に `list` が含まれること。',
-    source.includes('Usage: global-npm <check|update|install|sync|add|list>') &&
-      source.includes('list     List top-level globally installed packages'),
+    source.includes(
+      'Usage: global-npm <check|update|install|sync|add|list|upgrade|remove>',
+    ) && source.includes('list     List top-level global packages'),
+  );
+  mark(
+    'CLI-23',
+    'mod-s-clui',
+    '`check` が `--format time|json` を解釈すること (parseFormatArg)。',
+    source.includes("'check'") &&
+      source.includes('parseFormatArg') &&
+      source.includes("'time', 'json'"),
+  );
+  mark(
+    'CLI-24',
+    'mod-s-clui',
+    '`list` が `--format tree|json` を解釈し、json 時に buildListJsonPayload を使うこと。',
+    listBlock.includes('parseFormatArg') &&
+      listBlock.includes("'tree', 'json'") &&
+      (listBlock.includes('handleListJson') || listBlock.includes('buildListJsonPayload')) &&
+      source.includes('buildListJsonPayload'),
+  );
+  mark(
+    'CLI-25',
+    'mod-s-clui',
+    '`upgrade` サブコマンドが manifest 更新と `npm install -g` を呼ぶこと。',
+    source.includes("case 'upgrade':") &&
+      source.includes('handleUpgrade') &&
+      source.includes('npmInstallGlobal'),
+  );
+  mark(
+    'CLI-26',
+    'mod-s-clui',
+    '`remove` サブコマンドが user-deps / sync / uninstall を呼ぶこと。',
+    source.includes("case 'remove':") &&
+      source.includes('handleRemove') &&
+      source.includes('evaluateRemovePolicy'),
   );
 });
 
@@ -655,13 +689,13 @@ test('publish: not private', () => {
   );
 });
 
-test('publish: version 2.3.0', () => {
+test('publish: version 2.4.0', () => {
   const pkg = readJson(PKG_PATH);
   mark(
     'PUB-02',
     'mod-npm-publish',
-    'package.json の version が `2.3.0` であること。',
-    pkg.version === '2.3.0',
+    'package.json の version が `2.4.0` であること。',
+    pkg.version === '2.4.0',
   );
 });
 

@@ -151,7 +151,7 @@ v2.1の overlay の詳細仕様は [overlay-manifest.md](../../overlay-manifest.
 | — | 品質チェック | `npm run lint`、`npm test` が PASS | ✅ |
 | — | 自己参照の追加 | publish 後、`dependencies` に `@s2j/global-npm` を追加 | ✅ |
 | — | `@s2j/docs-linter` 追加 | `dependencies` に追加 | ⏸ ユーザー側で後日 |
-| — | 仕様書移行 | 確定 mod を `docs/` へ移動し [specs.md](../../specs.md) にリンク | ✅ |
+| — | 仕様書移行 | 確定 mod を `docs/` に移動し [specs.md](../../specs.md) にリンク | ✅ |
 
 ### フェーズ2完了条件
 
@@ -161,7 +161,7 @@ v2.1の overlay の詳細仕様は [overlay-manifest.md](../../overlay-manifest.
 * [x] 仕様準拠テスト (`npm test`) が ✖ FAIL: 0である
 * [x] `npm publish --access public` が成功する (v2.0.x)
 * [x] publish 後、`dependencies` に `@s2j/global-npm` 自己参照を追加する
-* [x] 確定した mod ドキュメントを `docs/` へ移行する
+* [x] 確定した mod ドキュメントを `docs/` に移行する
 
 **すべて達成: フェーズ2完了。**
 
