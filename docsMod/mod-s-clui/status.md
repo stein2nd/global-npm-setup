@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 | --- | --- |
 | 最終更新 | 2026-11-30 |
-| npm 版 (候補) | `package.json` → **2.4.0** (npm **latest** は **2.3.0** — publish は [§ゲート外](#status-s-status-gates)) |
+| npm 版 (正本) | `package.json` / registry **latest** → **2.4.0** |
 
 ## 概要 `{@status:s-h001}`
 
@@ -141,7 +141,7 @@
 
 | # | 内容 | 備考 |
 | --- | --- | --- |
-| G1 | マイルストーン7: **npm publish** v2.4.0 (tag、registry、post-release 自己参照) | PUB-02 / CHANGELOG 準備済 |
+| G1 | マイルストーン7: **npm publish** v2.4.0 | ✅ tag `v2.4.0`、Trusted Publishing、自己参照は post-release で `^2.4.0` |
 | G2 | Issue `#9`: macOS / Windows 11 **実機** で `setupDir` 再確認 | サンドボックスで [`CHECK-JSON-02`](../../test/check-json.test.cjs) 済 |
 | G3 | Issue `#10`: `tree` モードの exit code が npm 委譲どおりであること (**実機**) | `json` は `LIST-CLI-*` で検証済 |
 | G4 | Issue `#11`: upgrade 後 `check` / user-deps 再 sync (**実機**、fixture 拡張余地あり) | |
@@ -157,9 +157,9 @@
 | --- | --- |
 | Must チェックリスト | **24/24 = 100%** (publish、実機はゲート外) |
 | 実装 | Phase A – D + `LIST-CLI-*` exit テスト |
-| バージョン | `package.json` **2.4.0** (publish は G1) |
+| バージョン | registry **latest** **2.4.0** (ゲート G1 完了) |
 
 ### 既知の前提 `{@status:s-h011}`
 
-* ランタイム Node **≥22.22.2** (`engines`、npm **latest** 2.3.0時点)。
+* ランタイム Node **≥22.22.2** (`engines`、npm **latest** 2.4.0)。
 * v2.2までのサブコマンド契約は維持。`list` は **事前 sync なし**、`check` は **事前 sync あり**([modification.md](./modification.md) マトリックス)。
