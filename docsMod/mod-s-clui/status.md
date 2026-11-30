@@ -157,7 +157,7 @@
 | --- | --- |
 | Must チェックリスト | **24/24 = 100%** (publish、実機はゲート外) |
 | 実装 | Phase A – D + `LIST-CLI-*` exit テスト |
-| バージョン | registry **latest** **2.4.0** (ゲート G1 完了) |
+| バージョン | registry **latest** **2.4.0** (ゲートG1完了) |
 
 ### 既知の前提 `{@status:s-h011}`
 
