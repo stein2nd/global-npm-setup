@@ -126,7 +126,7 @@ npm view @s2j/global-npm version
 | `package.json` version | `2.4.0` (PUB-02仕様準拠テスト) |
 | tarball | 現行どおり `bin/` + `lib/` (Vite 前) |
 | 同梱機能 | `--format json` (`check` / `list`)、`upgrade`、`remove` |
-| 正本 | [CHANGELOG](../CHANGELOG.md)、[docsMod/mod-s-clui/status.md](../docsMod/mod-s-clui/status.md) (ゲート外 G1) |
+| 正本 | [CHANGELOG](../CHANGELOG.md)、[archive/mod-s-clui/status.md](./archive/mod-s-clui/status.md) |
 
 registry の `latest` がまだ **2.3.0** の間、グローバル install 版は v2.4契約に未対応です。検証は `node bin/global-npm.cjs` または `npm link` を使用します。
 

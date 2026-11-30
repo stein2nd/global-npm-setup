@@ -33,8 +33,8 @@ TARGETS = [
     "docs/specs.md",
     "docs/usage.md",
     "docs/windows.md",
-    "docsMod/mod-s-clui/modification.md",
-    "docsMod/mod-s-clui/status.md",
+    "docs/archive/mod-s-clui/modification.md",
+    "docs/archive/mod-s-clui/status.md",
     "docsMod/modification.md",
     "docsMod/status.md",
 ]

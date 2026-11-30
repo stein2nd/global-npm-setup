@@ -4,10 +4,10 @@
 
 進行中 initiative の入口です。完了分は [docs/archive/](../docs/archive/README.md) をご覧ください。
 
-[S2J CLI Manager `docs/status.md`](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/status.md) 同型の [100% 完了条件チェックリスト](./mod-s-clui/status.md#status-s100) (`[x]` / `[ ]` 追跡) で Must を管理します。
+| Initiative | 概要 | 完了版 | 記録 |
+| --- | --- | --- | --- |
+| mod-s-clui | S2J CLI Manager 連携 (JSON / upgrade / remove) | `@s2j/global-npm@2.4.0` | [archive/mod-s-clui/](../docs/archive/mod-s-clui/) |
 
-| Initiative | 概要 | 詳細 |
-| --- | --- | --- |
-| [mod-s-clui](./mod-s-clui/) | S2J CLI Manager 連携 (JSON 出力・単体 upgrade / remove) | [modification](./mod-s-clui/modification.md)、[status](./mod-s-clui/status.md) |
+横断進捗 (Adapter / Issue 表) の正本: [S2J CLI Manager — 外部 CLUI Issue](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/status.md#external-clui-issues)。
 
-横断進捗 (Adapter / Issue 表) の正本: [S2J CLI Manager — `{@status:s-clui-issue}`](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/status.md)。
+**次の改修**を起票するときは、本ディレクトリに新しい initiative 用フォルダーを追加し、[modification.md](./modification.md) からリンクしてください。

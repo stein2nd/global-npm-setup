@@ -64,4 +64,4 @@ S2J CLI Manager など **外部ツール向け** の JSON 出力です (mod-s-cl
 | --- | --- |
 | [cli.md](./cli.md) | 全サブコマンド、`upgrade` / `remove` (v2.4、JSON 非対応 v1) |
 | [overlay-manifest.md](./overlay-manifest.md) | 事前 sync マトリックス、モジュール一覧 |
-| [docsMod/mod-s-clui/](../docsMod/mod-s-clui/) | S2J CLI Manager 連携 initiative、100% チェックリスト |
+| [archive/mod-s-clui/](./archive/mod-s-clui/) | mod-s-clui 完了記録 (@2.4.0)、100% チェックリスト |

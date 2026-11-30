@@ -1,8 +1,10 @@
 # Global npm Package Setup - Modification
 
-**mod-s-clui** — S2J CLI Manager 連携向け CLUI 拡張の **索引・未決事項・横断タスク** です。
+**mod-s-clui** — S2J CLI Manager 連携向け CLUI 拡張の進行記録です (**完了** `@s2j/global-npm@2.4.0`)。
 
-**v1契約の正本:** GitHub Issue [#9](https://github.com/stein2nd/global-npm-setup/issues/9)〜[#12](https://github.com/stein2nd/global-npm-setup/issues/12)。本ファイルと Issue の差分は **Deltas** のみ記載します。確定後は [docs/cli-json.md](../../docs/cli-json.md)(新規) に昇格し、[docs/cli.md](../../docs/cli.md) / [docs/cli-list.md](../../docs/cli-list.md) に利用者向け行を追記します。
+確定した仕様は [specs.md](../../specs.md)、[cli-json.md](../../cli-json.md)、[cli.md](../../cli.md) ほか `docs/` を正本とします。
+
+**v1契約の正本:** GitHub Issue [#9](https://github.com/stein2nd/global-npm-setup/issues/9)〜[#12](https://github.com/stein2nd/global-npm-setup/issues/12)。本ファイルは索引・ Deltas のスナップショットです。
 
 ## 用語 `{@modification:s-h001}`
 
@@ -52,7 +54,7 @@ Cli Manager [status.md](https://github.com/stein2nd/s2j-cli-manager/blob/main/do
 | サブコマンド | 事前 `syncManifest()` | 備考 |
 | --- | --- | --- |
 | `check`(`time` / `json`) | **あり** | prepare / sync は stderr (`#9`) |
-| `list`(`tree` / `json`) | **なし** | [cli-list.md](../../docs/cli-list.md) 維持。`setupDir` は JSON 参照用のみ |
+| `list`(`tree` / `json`) | **なし** | [cli-list.md](../../cli-list.md) 維持。`setupDir` は JSON 参照用のみ |
 | `upgrade` | **あり** | `#11` |
 | `remove` | **なし** (user-deps 削除 **後** sync) | `#12` |
 | `update` / `install` | **あり** | 既存どおり |
@@ -87,7 +89,7 @@ Cli Manager [status.md](https://github.com/stein2nd/s2j-cli-manager/blob/main/do
 * **要約:** ルートに `command: "list"`、`setupDir`、`globalPrefix`(旧テキスト1行目相当)、`listedAt`、`packages[]`(`name` / `version` / `installPath?`、v1は `null` 可)
 * **exit code (`tree` と `json` で同一):** `0` 成功 (0件でも0)、`1` 用法エラー、`2` node / npm 未検出、`3` `npm ls` 失敗か JSON 生成不能
 * **`tree` モード:** npm の exit を委譲。**`json` モード:** ラッパー正規化
-* **契約変更:** [cli-list.md](../../docs/cli-list.md) の「追加引数なし」は **`--format` 追加で更新** (タスク `#2`)
+* **契約変更:** [cli-list.md](../../cli-list.md) の「追加引数なし」は **`--format` 追加で更新** (タスク `#2`)
 
 ## `upgrade` — Issue `#11` (v1) `{@modification:s-upgrade-issue-v1}`
 
@@ -101,7 +103,7 @@ global-npm upgrade <name> [--to <semver>] [--dev]
 | 非目的 | manifest 未登録の野良 global のみ更新、全件 `update`+`install` の代替 |
 | `update` との関係 | **`update` は全件 ncu `-u` のまま**。新規は **`upgrade` のみ** 単体用。usage の並びは `check` → `update` → `install` → `upgrade` → `remove` 案 |
 | 処理順 (application) | `#11` 記載どおり: `syncManifest()` → 存在検証 → 目標版確定 → 実効 manifest の当該 range のみ更新 → user-deps 同期 → `npm install -g <name>@<concrete>` |
-| overlay | [overlay-manifest.md](../../docs/overlay-manifest.md) |
+| overlay | [overlay-manifest.md](../../overlay-manifest.md) |
 | stdout | v1 **人間向けサマリ**(`--format json` は本 initiative 外。`#13` または後続) |
 | exit code | `0` 完了、`1` 用法 / manifest 未管理、`2` sync 書き込み失敗、`3` ncu / npm 失敗、`4` 版解決不能 |
 
@@ -137,11 +139,11 @@ Maintenance Store との三軸 merge、ワークスペース UI、Store 永続�
 
 | ファイル | 内容 |
 | --- | --- |
-| [docs/cli-json.md](../../docs/cli-json.md) | JSON ABI 専用 (`#9` / `#10`。`schemaVersion`、フィールド、exit code) |
-| [docs/cli.md](../../docs/cli.md) | サブコマンド行、`upgrade` / `remove`、共通 `--format` 導線 |
-| [docs/cli-list.md](../../docs/cli-list.md) | `list [--format tree\|json]`、事前 sync なし |
-| [docs/usage.md](../../docs/usage.md) | 利用シナリオ |
-| [docs/specs.md](../../docs/specs.md) | 一覧に `cli-json.md` を1行追加 |
+| [docs/cli-json.md](../../cli-json.md) | JSON ABI 専用 (`#9` / `#10`。`schemaVersion`、フィールド、exit code) |
+| [docs/cli.md](../../cli.md) | サブコマンド行、`upgrade` / `remove`、共通 `--format` 導線 |
+| [docs/cli-list.md](../../cli-list.md) | `list [--format tree\|json]`、事前 sync なし |
+| [docs/usage.md](../../usage.md) | 利用シナリオ |
+| [docs/specs.md](../../specs.md) | 一覧に `cli-json.md` を1行追加 |
 
 ## 版番号候補 (非破壊の追加を前提) `{@modification:s-h015}`
 
@@ -170,7 +172,7 @@ Issue 別の受け入れと Must 合計は [status.md §100% 完了条件チェ�
 
 1. [status.md](./status.md) と Issue チェックリストを完了にする。
 2. `docs/specs.md` に `cli-json.md` を追加する。
-3. `docsMod/mod-s-clui/` を [docs/archive/mod-s-clui/](../../docs/archive/) に退避 (完了版 `@s2j/global-npm@x.y.z` を記録)。
+3. ~~`docsMod/mod-s-clui/` を archive に退避~~ ✅ `@s2j/global-npm@2.4.0` ([本ディレクトリ](./))。
 
 ## ベストプラクティス (運用) `{@modification:s-h018}`
 

@@ -114,7 +114,8 @@ flowchart TD
 
 | 種別 | 場所 |
 | --- | --- |
-| 進行中 | [docsMod/modification.md](../docsMod/modification.md)、[status.md](../docsMod/status.md)、[mod-s-clui/](../docsMod/mod-s-clui/) (S2J CLI Manager 連携) |
+| 進行中 | [docsMod/modification.md](../docsMod/modification.md)、[status.md](../docsMod/status.md) |
+| mod-s-clui (完了) | [archive/mod-s-clui/](./archive/mod-s-clui/) — CLI 契約は [cli-json.md](./cli-json.md)、[cli.md](./cli.md) |
 | テスト結果 (自動生成) | [docsMod/test-results.md](../docsMod/test-results.md) — `npm test` |
 | 完了した改修 | [archive/](./archive/README.md) |
 | 以前の仕様書 | [archive/v2-specs/](./archive/v2-specs/) |

@@ -1,6 +1,6 @@
 # Global npm Package Setup - 実装状況
 
-**Initiative:** mod-s-clui (S2J CLI Manager 連携 CLUI)
+**Initiative:** mod-s-clui (S2J CLI Manager 連携 CLUI) — **完了** `@s2j/global-npm@2.4.0` ([archive README](../README.md))
 
 | 項目 | 内容 |
 | --- | --- |
@@ -20,7 +20,7 @@
 ## 非目的 `{@status:s-h003}`
 
 * [#13](https://github.com/stein2nd/global-npm-setup/issues/13) (Adapter JSON 優先切替) — **S2J CLI Manager 側** の完了条件 ([modification.md §正本の階層](./modification.md) 参照)。
-* 完了済み initiative の長期アーカイブ ( [docs/archive/](../../docs/archive/README.md) )。
+* 完了済み initiative の長期アーカイブ ( [docs/archive/](../README.md) )。
 
 ## 正本との関係 `{@status:s-h004}`
 
@@ -28,8 +28,8 @@
 | --- | --- |
 | v1の CLUI 契約 | Issue `#9`〜`#12` |
 | 索引・フェーズ | [modification.md](./modification.md) |
-| JSON ABI | [docs/cli-json.md](../../docs/cli-json.md) |
-| 利用者向け CLI | [docs/cli.md](../../docs/cli.md)、[usage.md](../../docs/usage.md) |
+| JSON ABI | [docs/cli-json.md](../../cli-json.md) |
+| 利用者向け CLI | [docs/cli.md](../../cli.md)、[usage.md](../../usage.md) |
 | 横断進捗 (Adapter UI) | [S2J CLI Manager `docs/status.md`](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/status.md) |
 
 **運用:** マイルストーン完了や Issue 受け入れのたびに **最終更新** と [§100% 完了条件チェックリスト](#status-s100) を更新する。
@@ -62,7 +62,7 @@
 > **進捗率の算定**
 >
 > * 上表の％は [§100% 完了条件チェックリスト](#status-s100) の `[x]` / 全項目 (ゲート外を除く)。
-> * Adapter / UI の％は S2J CLI Manager 側（[#13](https://github.com/stein2nd/global-npm-setup/issues/13) 含む）。
+> * Adapter / UI の％は S2J CLI Manager 側 ([#13](https://github.com/stein2nd/global-npm-setup/issues/13) 含む)。
 
 ## 横断マイルストーン `{@status:s-milestones}`
 
@@ -93,8 +93,8 @@
 
 * [x] [modification.md](./modification.md) — Issue 索引、フェーズ、Deltas
 * [x] [status.md](./status.md) — 実装状況の入口と本チェックリスト
-* [x] [docs/cli-json.md](../../docs/cli-json.md) — `check` / `list` JSON ABI
-* [x] [docs/cli.md](../../docs/cli.md) / [usage.md](../../docs/usage.md) / README — 利用者向け (`upgrade` / `remove` 含む)
+* [x] [docs/cli-json.md](../../cli-json.md) — `check` / `list` JSON ABI
+* [x] [docs/cli.md](../../cli.md) / [usage.md](../../usage.md) / README — 利用者向け (`upgrade` / `remove` 含む)
 * [x] `npm run lint:docs` が `docsMod/**/*.md` を対象に含む
 
 ### 横断マイルストーン (`#1`–`#6`) `{@status:s-status-milestones}`
@@ -110,7 +110,7 @@
 
 * [x] `docs/cli.md` / `docs/usage.md` に `--format json` を追記
 * [x] Golden: `test/fixtures/check-json-*.json` + spec-compliance (CLI-23/24)
-* [x] `schemaVersion` 導入と将来インクリメント時の CHANGELOG 運用 ([cli-json.md](../../docs/cli-json.md)、CHANGELOG v2.4.0)
+* [x] `schemaVersion` 導入と将来インクリメント時の CHANGELOG 運用 ([cli-json.md](../../cli-json.md)、CHANGELOG v2.4.0)
 * [x] `GLOBAL_NPM_SETUP_DIR` 上書き時 `setupDir` が JSON に反映 (`CHECK-JSON-02`、`LIST-CLI-01`)
 
 ### Issue `#10` `list` `{@status:s-status-issue-10}`
@@ -142,7 +142,7 @@
 | # | 内容 | 備考 |
 | --- | --- | --- |
 | G1 | マイルストーン7: **npm publish** v2.4.0 | ✅ tag `v2.4.0`、Trusted Publishing、自己参照は post-release で `^2.4.0` |
-| G2 | Issue `#9`: macOS / Windows 11 **実機** で `setupDir` 再確認 | サンドボックスで [`CHECK-JSON-02`](../../test/check-json.test.cjs) 済 |
+| G2 | Issue `#9`: macOS / Windows 11 **実機** で `setupDir` 再確認 | サンドボックスで [`CHECK-JSON-02`](../../../test/check-json.test.cjs) 済 |
 | G3 | Issue `#10`: `tree` モードの exit code が npm 委譲どおりであること (**実機**) | `json` は `LIST-CLI-*` で検証済 |
 | G4 | Issue `#11`: upgrade 後 `check` / user-deps 再 sync (**実機**、fixture 拡張余地あり) | |
 | G5 | Issue `#12`: remove 後 `list` / `check` / `--keep-global` (**実機**、Windows 11 / nvm) | |
