@@ -162,7 +162,7 @@ CHANGELOG **v2.4.0** に集約。publish は [status ゲート外 G1](./status.m
 | 4 | 実装フェーズ C – D | `upgrade` / `remove`(v1テキスト) | ✅ |
 | 5 | テスト | Golden JSON、exit code、仕様準拠の項目、人間向け出力の回帰 | ✅ (Must) |
 | 6 | README / usage | 利用者向け | ✅ |
-| 7 | npm publish | フェーズごとに tag (候補 v2.4 / v2.5) + post-release 自己参照 | ⬜ ([status ゲート外](./status.md#status-s-status-gates)) |
+| 7 | npm publish | v2.4.0 tag + post-release 自己参照 | ✅ |
 
 Issue 別の受け入れと Must 合計は [status.md §100% 完了条件チェックリスト](./status.md#status-s100) を正本とする。
 
