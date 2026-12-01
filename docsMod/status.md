@@ -10,4 +10,4 @@
 
 横断進捗 (Adapter / Issue 表) の正本: [S2J CLI Manager — 外部 CLUI Issue](https://github.com/stein2nd/s2j-cli-manager/blob/main/docs/status.md#external-clui-issues)。
 
-**次の改修**を起票するときは、本ディレクトリに新しい initiative 用フォルダーを追加し、[modification.md](./modification.md) からリンクしてください。
+**次の改修** を起票するときは、本ディレクトリに新しい initiative 用フォルダーを追加し、[modification.md](./modification.md) からリンクしてください。
