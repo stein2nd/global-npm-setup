@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## v2.4.1: 2026-12-09
+
+### パッケージ本体
+
+* 振る舞い変更なし (`bin/`、`lib/` は v2.4.0のまま)
+
+### リポジトリ整備 (tarball 非同梱)
+
+* README に `--format json`、`upgrade` / `remove` など v2.4追加 CLI を反映
+* `test/spec-compliance.test.cjs`: 仕様準拠レポート (`docsMod/test-results.md`) の生成文言を textlint 準拠にし、`lint-docs` CI を修正
+* `lint:docs` 対象を整理 (`docsMod/status.md` / `modification.md` のみ。自動生成 `test-results.md` は `npm test` で更新)
+* mod-s-clui 完了記録を `docs/archive/mod-s-clui/` に退避。GitHub Issue `#9`–`#12` を close
+* PUB-02を `2.4.1` に追従
+
 ## v2.4.0: 2026-11-30
 
 ### パッケージ本体

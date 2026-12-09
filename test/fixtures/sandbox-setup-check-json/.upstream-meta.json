@@ -1,13 +1,13 @@
 {
-  "upstreamVersion": "2.4.0",
+  "upstreamVersion": "2.4.1",
   "dependencies": {
     "@s2j/global-npm": "^2.4.0",
-    "corepack": "^0.36.0",
+    "corepack": "^0.37.0",
     "editorconfig-cli": "^1.0.0",
     "envinfo": "^7.21.0",
     "npm": "^12.2.3",
     "npm-check-updates": "^23.1.1",
-    "run": "^2.1.13",
+    "run": "^2.1.14",
     "textlint": "^16.1.4",
     "textlint-rule-preset-ja-spacing": "^3.1.0",
     "textlint-rule-preset-ja-technical-writing": "^12.1.0",
