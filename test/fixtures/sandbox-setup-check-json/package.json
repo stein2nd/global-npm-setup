@@ -2,7 +2,7 @@
   "name": "global-npm-user-manifest",
   "private": true,
   "dependencies": {
-    "@s2j/global-npm": "^2.4.0",
+    "@s2j/global-npm": "^2.4.1",
     "corepack": "^0.37.0",
     "editorconfig-cli": "^1.0.0",
     "envinfo": "^7.21.0",
