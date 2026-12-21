@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## v2.4.2: 2026-12-21
+
+### パッケージ本体
+
+* 振る舞い変更なし (`bin/`、`lib/` は v2.4.0のまま)。JSON ABI `schemaVersion: 1` は据え置き
+
+### リポジトリ整備 (tarball 非同梱)
+
+* manifest / devDependencies を `ncu -u` で追従 (`run` ^3.0.0、`@s2j/docs-linter` ^1.0.41、`eslint` ^10.17.0、`prettier` ^3.10.3、`@typescript/native` ^7.1.2)
+* PUB-02を `2.4.2` に追従
+
 ## v2.4.1: 2026-12-09
 
 ### パッケージ本体
