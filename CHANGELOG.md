@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## v2.4.4: 2026-12-31
+
+### パッケージ本体
+
+* 振る舞い変更なし (`bin/`、`lib/` は v2.4.0のまま)。JSON ABI `schemaVersion: 1` は据え置き
+
+### リポジトリ整備 (tarball 非同梱)
+
+* `scripts/sync-package-lock-version.mjs` と `version:check:lock` / `version:sync:lock` — `package.json` の `version` と `package-lock.json` ルートバージョンの同期・検証 (リリース前の取りこぼし防止)
+* `eslint.config.mjs`: `**/*.mjs` を lint 対象に追加
+* manifest / devDependencies を `ncu -u` で追従 (`textlint` ^16.2.6、`@s2j/docs-linter` ^1.0.42、`globals` ^17.15.1)
+* PUB-02を `2.4.4` に追従
+
 ## v2.4.3: 2026-12-21
 
 ### パッケージ本体
