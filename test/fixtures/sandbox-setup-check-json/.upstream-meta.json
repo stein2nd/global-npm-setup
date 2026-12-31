@@ -1,5 +1,5 @@
 {
-  "upstreamVersion": "2.4.4",
+  "upstreamVersion": "2.4.5",
   "dependencies": {
     "@s2j/global-npm": "^2.4.4",
     "corepack": "^0.37.0",

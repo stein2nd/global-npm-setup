@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## v2.4.5: 2026-12-31
+
+### パッケージ本体
+
+* 振る舞い変更なし (`bin/`、`lib/` は v2.4.0のまま)。JSON ABI `schemaVersion: 1` は据え置き
+* LICENSE の GPL テンプレートを置き換え、著作権 (C) `2026 Koutarou ISHIKAWA` とプログラム名を明記 (tarball 同梱)
+
+### リポジトリ整備 (tarball 非同梱)
+
+* devDependencies: `@s2j/docs-linter` ^1.0.44
+* PUB-02を `2.4.5` に追従
+
 ## v2.4.4: 2026-12-31
 
 ### パッケージ本体

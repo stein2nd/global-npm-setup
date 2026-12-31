@@ -691,13 +691,13 @@ test('publish: not private', () => {
   );
 });
 
-test('publish: version 2.4.4', () => {
+test('publish: version 2.4.5', () => {
   const pkg = readJson(PKG_PATH);
   mark(
     'PUB-02',
     'mod-npm-publish',
-    'package.json の version が `2.4.4` であること。',
-    pkg.version === '2.4.4',
+    'package.json の version が `2.4.5` であること。',
+    pkg.version === '2.4.5',
   );
 });
 

@@ -1,6 +1,6 @@
 {
   "name": "@s2j/global-npm",
-  "version": "2.4.4",
+  "version": "2.4.5",
   "description": "Manage globally installed npm packages via package.json with ncu.",
   "author": "Koutarou ISHIKAWA <stein2nd@gmail.com>",
   "type": "commonjs",
@@ -53,7 +53,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@s2j/docs-linter": "^1.0.42",
+    "@s2j/docs-linter": "^1.0.44",
     "@typescript/native": "npm:typescript@^7.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
